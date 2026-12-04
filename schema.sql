@@ -1,6 +1,6 @@
 -- Create Database
-CREATE DATABASE IF NOT EXISTS TrainBookingSystem;
-USE TrainBookingSystem;
+CREATE DATABASE IF NOT EXISTS trainbookingsystem;
+USE trainbookingsystem;
 -- 1. STATION Table (Independent Entity)
 CREATE TABLE STATION (
     station_id INT AUTO_INCREMENT PRIMARY KEY,

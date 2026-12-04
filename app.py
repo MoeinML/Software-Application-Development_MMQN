@@ -97,6 +97,7 @@ with tab_stations:
                 except ValueError as ve:
                     st.error(f"Deletion Error: {ve}")
                 except Exception:
+                    logger.exception("Failed to delete station")
                     st.error("Error deleting station (it might be used in schedules).")
         
         # Update station section
@@ -178,6 +179,7 @@ with tab_trains:
                 except ValueError as ve:
                     st.error(f"Deletion Error: {ve}")
                 except Exception:
+                    logger.exception("Failed to delete train")
                     st.error("Error deleting train (it might be used in schedules).")
         
         # Update train section
@@ -336,6 +338,7 @@ with tab_passengers:
                     except ValueError as ve:
                         st.error(f"Deletion Error: {ve}")
                     except Exception:
+                        logger.exception("Failed to delete passenger")
                         st.error("Error deleting passenger.")
             else:
                 st.info("No passengers available.")
@@ -477,6 +480,7 @@ with tab_schedules:
                 except ValueError as ve:
                     st.error(f"Deletion Error: {ve}")
                 except Exception:
+                    logger.exception("Failed to delete schedule")
                     st.error("Error deleting schedule.")
         
         # Update schedule section
@@ -597,12 +601,17 @@ with tab_bookings:
             selected_booking_id = st.selectbox("Select Booking ID to Delete", booking_ids, key="del_book_sel")
             delete_submitted = st.form_submit_button("Delete Booking", use_container_width=True)
             if delete_submitted:
-                if delete_booking(selected_booking_id):
-                    st.success(f"Booking {selected_booking_id} deleted successfully!")
-                    time.sleep(1.2)
-                    st.experimental_rerun()
-                else:
+                try:
+                    if delete_booking(selected_booking_id):
+                        st.success(f"Booking {selected_booking_id} deleted successfully!")
+                        time.sleep(1.2)
+                        st.experimental_rerun()
+                    else:
                         st.error("Error deleting booking.")
+                except Exception:
+                    logger.exception("Failed to delete booking")
+                    st.error("A database error occurred while deleting booking.")
+
         
         # Update booking section
         with col_upd_b:
