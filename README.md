@@ -36,7 +36,7 @@ Managing train schedules, seat allocations, station connections, passenger infor
 * **Which ONE main entity would you manage?**
   * **BOOKING** (as the core transaction entity linking passengers, schedules, and specific seats).
 * **What are the essential features?**
-  * Registering passengers and viewing active itineraries.
+  * Registering passengers and viewing active itineraries
   * Searching train schedules between specific stations and dates.
   * Reserving seats and updating booking statuses (e.g., Pending to Confirmed).
   * Canceling ticket reservations and removing logs safely.
